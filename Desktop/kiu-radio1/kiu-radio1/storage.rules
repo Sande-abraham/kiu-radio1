@@ -1,0 +1,63 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Profile pictures
+    match /profiles/{userId}/{allPaths=**} {
+      allow read: if true; // Publicly viewable
+      allow write: if isOwner(userId) && request.resource.size < 5 * 1024 * 1024; // 5MB limit
+    }
+
+    // Educational resources (Notes and Videos)
+    match /notes/{allPaths=**} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && (
+        get(/databases/(default)/documents/users/$(request.auth.uid)).data.role in ['admin', 'lecturer']
+      );
+    }
+
+    match /videos/{allPaths=**} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && (
+        get(/databases/(default)/documents/users/$(request.auth.uid)).data.role in ['admin', 'lecturer']
+      );
+    }
+
+    // DJ Mixes
+    match /mixes/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAuthenticated() && (
+        get(/databases/(default)/documents/users/$(request.auth.uid)).data.role in ['admin', 'lecturer']
+      );
+    }
+
+    // Podcasts
+    match /podcasts/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAuthenticated() && (
+        get(/databases/(default)/documents/users/$(request.auth.uid)).data.role in ['admin', 'lecturer']
+      );
+    }
+    
+    // News/Blog images
+    match /news/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAuthenticated() && (
+        get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin'
+      );
+    }
+
+    match /blogs/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+  }
+}

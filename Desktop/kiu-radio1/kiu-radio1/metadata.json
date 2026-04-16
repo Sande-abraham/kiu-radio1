@@ -1,0 +1,7 @@
+{
+  "name": "KIU Campus Radio & Portal",
+  "description": "The official radio station and student portal for Kampala International University (KIU), featuring live streaming, news, podcasts, and educational resources.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

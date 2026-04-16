@@ -1,0 +1,197 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user information and roles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique user ID from Firebase Auth." },
+        "email": { "type": "string", "format": "email", "description": "The user's email address." },
+        "displayName": { "type": "string", "description": "The user's display name." },
+        "photoURL": { "type": "string", "description": "The user's profile picture URL." },
+        "role": { "type": "string", "enum": ["admin", "lecturer", "student"], "description": "The user's role in the system." },
+        "registrationNumber": { "type": "string", "description": "The user's school registration number (YYYYMMXXXXX)." },
+        "gender": { "type": "string", "enum": ["Male", "Female", "Other"], "description": "The user's gender." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the profile was created." }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "A complaint submitted by a student.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "in-review", "resolved"] },
+        "adminResponse": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "studentId", "status", "createdAt"]
+    },
+    "NewsItem": {
+      "title": "News Item",
+      "description": "A news article published on the platform.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "category": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "publishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "content", "authorId", "publishedAt"]
+    },
+    "BlogPost": {
+      "title": "Blog/Gossip Post",
+      "description": "A gossip or blog post.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "publishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "content", "authorId", "publishedAt"]
+    },
+    "DJMix": {
+      "title": "DJ Mix",
+      "description": "A DJ mix upload.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "djName": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "uploadedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "djName", "audioUrl", "uploadedAt"]
+    },
+    "Podcast": {
+      "title": "Podcast",
+      "description": "A podcast episode.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "hostName": { "type": "string" },
+        "publishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "audioUrl", "publishedAt"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "A message in the live chat.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderPhoto": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["text", "senderId", "timestamp"]
+    },
+    "Program": {
+      "title": "Radio Program",
+      "description": "A scheduled radio program.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "host": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "dayOfWeek": { "type": "string" }
+      },
+      "required": ["title", "host", "startTime", "endTime", "dayOfWeek"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "A comment on a resource.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userPhoto": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["text", "userId", "createdAt"]
+    },
+    "StudyNote": {
+      "title": "Study Note",
+      "description": "A note uploaded by a lecturer.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "lecturerId": { "type": "string" },
+        "lecturerName": { "type": "string" },
+        "school": { "type": "string" },
+        "department": { "type": "string" },
+        "course": { "type": "string" },
+        "courseUnit": { "type": "string" },
+        "likesCount": { "type": "number" },
+        "uploadedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "fileUrl", "lecturerId", "uploadedAt", "school", "department", "course", "courseUnit"]
+    },
+    "LessonVideo": {
+      "title": "Lesson Video",
+      "description": "A video lesson uploaded by a lecturer.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "lecturerId": { "type": "string" },
+        "lecturerName": { "type": "string" },
+        "school": { "type": "string" },
+        "department": { "type": "string" },
+        "course": { "type": "string" },
+        "courseUnit": { "type": "string" },
+        "likesCount": { "type": "number" },
+        "uploadedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "videoUrl", "lecturerId", "uploadedAt", "school", "department", "course", "courseUnit"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "A notification for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": "UserProfile", "description": "User profiles." },
+    "/news/{newsId}": { "schema": "NewsItem", "description": "News articles." },
+    "/blogs/{blogId}": { "schema": "BlogPost", "description": "Blog posts." },
+    "/mixes/{mixId}": { "schema": "DJMix", "description": "DJ mixes." },
+    "/podcasts/{podcastId}": { "schema": "Podcast", "description": "Podcasts." },
+    "/chat/{messageId}": { "schema": "ChatMessage", "description": "Live chat messages." },
+    "/programs/{programId}": { "schema": "Program", "description": "Radio programs." },
+    "/notes/{noteId}": { "schema": "StudyNote", "description": "Study notes." },
+    "/notes/{noteId}/comments/{commentId}": { "schema": "Comment", "description": "Comments on notes." },
+    "/notes/{noteId}/likes/{userId}": { "schema": "object", "description": "Likes on notes." },
+    "/videos/{videoId}": { "schema": "LessonVideo", "description": "Lesson videos." },
+    "/videos/{videoId}/comments/{commentId}": { "schema": "Comment", "description": "Comments on videos." },
+    "/videos/{videoId}/likes/{userId}": { "schema": "object", "description": "Likes on videos." },
+    "/complaints/{complaintId}": { "schema": "Complaint", "description": "Student complaints." },
+    "/notifications/{notificationId}": { "schema": "Notification", "description": "User notifications." }
+  }
+}
